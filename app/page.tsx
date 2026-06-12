@@ -6,12 +6,7 @@ import { motion, Variants } from "framer-motion";
 import {
   Wind,
   Wifi,
-  ShowerHead,
-  Flame,
   Tv,
-  BookOpen,
-  Lock,
-  Car,
   Zap,
   Droplets,
   MapPin,
@@ -19,14 +14,43 @@ import {
   MessageCircle,
   CheckCircle2,
   ArrowRight,
+  Bed,
+  Archive,
+  Utensils,
+  Trees,
+  Building2,
+  ExternalLink,
 } from "lucide-react";
+
+// Custom Instagram Icon component to prevent build issues
+function Instagram({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 
 // ─── Constants ─────────────────────────────────────────────────────────────
 const WA_NUMBER = "6285377897696";
 const WA_MESSAGE = encodeURIComponent(
-  "Halo, saya tertarik dengan informasi kamar di Kost Ginta."
+  "Halo, saya tertarik dengan informasi sewa kamar di Kost Ginta."
 );
 const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${WA_MESSAGE}`;
+const IG_LINK = "https://www.instagram.com/kost.ginta/?hl=am-et";
 
 // ─── Animation Variants ────────────────────────────────────────────────────
 const fadeInUp: Variants = {
@@ -45,32 +69,42 @@ const staggerContainer: Variants = {
 
 // ─── Data ──────────────────────────────────────────────────────────────────
 const amenities = [
-  { icon: Wind, label: "AC Split", desc: "Pendingin ruangan pribadi di setiap kamar" },
-  { icon: ShowerHead, label: "Kamar Mandi Dalam", desc: "Bathroom pribadi, tidak berbagi" },
-  { icon: Wifi, label: "WiFi Cepat", desc: "Internet unlimited, stabil untuk WFH & kuliah" },
-  { icon: Flame, label: "Water Heater", desc: "Air hangat siap pakai kapan saja" },
-  { icon: Tv, label: "TV Kabel", desc: "Hiburan lengkap di kamar Anda" },
-  { icon: BookOpen, label: "Meja Belajar", desc: "Ruang kerja nyaman dan fungsional" },
-  { icon: Lock, label: "Keamanan 24 Jam", desc: "CCTV dan akses kunci pintu pribadi" },
-  { icon: Car, label: "Parkir Kendaraan", desc: "Area parkir motor aman di dalam" },
-  { icon: Zap, label: "Listrik Termasuk", desc: "Token listrik sudah termasuk dalam harga" },
-  { icon: Droplets, label: "Air Bersih", desc: "Sumber air bersih PDAM tanpa gangguan" },
+  { icon: Droplets, label: "Air PAM", desc: "Sumber air bersih lancar & stabil" },
+  { icon: Zap, label: "Listrik Termasuk", desc: "Sewa sudah termasuk biaya pemakaian listrik" },
+  { icon: Wifi, label: "WiFi Kencang", desc: "Koneksi internet unlimited untuk belajar & medsos" },
+  { icon: Bed, label: "Tempat Tidur", desc: "Sudah dilengkapi kasur yang nyaman" },
+  { icon: Archive, label: "Lemari Pakaian", desc: "Lemari penyimpanan di setiap kamar" },
+  { icon: Wind, label: "Kipas Angin", desc: "Aliran udara sejuk (tanpa AC)" },
+  { icon: Tv, label: "TV Bersama", desc: "Televisi bersama di ruang tamu untuk hiburan" },
+  { icon: Utensils, label: "Kompor / Dapur Umum", desc: "Fasilitas dapur bersama untuk memasak" },
+  { icon: Trees, label: "Taman Belajar & Santai", desc: "Area taman luar ruangan yang asri" },
+  { icon: Building2, label: "Rooftop Nongkrong", desc: "Area atap terbuka untuk bersosialisasi & santai" },
 ];
 
 const landmarks = [
+  { 
+    place: "Universitas Bina Darma", 
+    distance: "Sangat Dekat (±1 menit / Selangkah)", 
+    category: "Kampus Utama",
+    link: "https://maps.app.goo.gl/r8TkqNxVNSWPBBLd8"
+  },
+  { 
+    place: "Universitas Kader Bangsa (UKB)", 
+    distance: "Sangat Dekat (±2 menit / Selangkah)", 
+    category: "Kampus Utama",
+    link: "https://maps.app.goo.gl/HaiFG8KhLiHr411B6"
+  },
   { place: "RSUD Palembang Bari", distance: "±1.2 km", category: "Rumah Sakit" },
   { place: "Pasar 9/10 Ulu", distance: "±0.4 km", category: "Pusat Perbelanjaan" },
-  { place: "Kampus STIK Bina Husada", distance: "±1.8 km", category: "Universitas" },
   { place: "Jembatan Ampera", distance: "±2.5 km", category: "Landmark Kota" },
-  { place: "Transmart Palembang", distance: "±3.0 km", category: "Mall" },
   { place: "Halte BRT Transmusi", distance: "±0.3 km", category: "Transportasi Umum" },
 ];
 
 const highlights = [
-  "Lingkungan tenang & aman",
-  "Cocok untuk mahasiswa & profesional muda",
-  "Kontrak fleksibel bulanan",
-  "Pemilik responsif & berpengalaman",
+  "Dekat Universitas Bina Darma & UKB",
+  "Rooftop & Taman santai untuk belajar",
+  "Sudah termasuk Listrik, Air PAM & Wifi",
+  "Kamar fully furnished (Kasur & Lemari)",
 ];
 
 // ─── Page ──────────────────────────────────────────────────────────────────
@@ -86,16 +120,27 @@ export default function HomePage() {
             </span>
             <span className="font-semibold text-slate-900 tracking-tight">Kost Ginta</span>
           </Link>
-          <a
-            href={WA_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            id="nav-cta"
-            className="inline-flex items-center gap-2 bg-slate-900 text-white text-sm font-medium px-4 py-2 rounded-full hover:bg-slate-700 transition-colors duration-200"
-          >
-            <MessageCircle className="w-4 h-4" />
-            Hubungi Kami
-          </a>
+          <div className="flex items-center gap-3">
+            <a
+              href={IG_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-slate-200 text-slate-600 hover:text-pink-600 hover:border-pink-200 transition-all duration-200"
+              title="Instagram Kost Ginta"
+            >
+              <Instagram className="w-4 h-4" />
+            </a>
+            <a
+              href={WA_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              id="nav-cta"
+              className="inline-flex items-center gap-2 bg-slate-900 text-white text-sm font-medium px-4 py-2 rounded-full hover:bg-slate-700 transition-colors duration-200"
+            >
+              <MessageCircle className="w-4 h-4" />
+              Hubungi Kami
+            </a>
+          </div>
         </div>
       </header>
 
@@ -153,9 +198,7 @@ export default function HomePage() {
               custom={2}
               className="text-slate-300 text-lg leading-relaxed max-w-lg"
             >
-              Kost eksklusif di Seberang Ulu I — AC, kamar mandi dalam, WiFi
-              cepat, dan lingkungan aman. Tempat tinggal terbaik untuk
-              mahasiswa dan profesional muda.
+              Kost mahasiswa & umum di Seberang Ulu I. Sangat strategis dekat Universitas Bina Darma & UKB. Fasilitas lengkap: WiFi kencang, listrik, air PAM, taman belajar, dan rooftop.
             </motion.p>
 
             {/* Location pill */}
@@ -205,9 +248,9 @@ export default function HomePage() {
             className="hidden lg:flex flex-col gap-4 items-end"
           >
             {[
-              { value: "10+", label: "Fasilitas Lengkap", sub: "Termasuk AC & Kamar Mandi Dalam" },
-              { value: "24/7", label: "Keamanan", sub: "CCTV & Akses Kunci Pribadi" },
-              { value: "< 1 km", label: "Dari Pasar & Fasilitas", sub: "Lokasi Strategis di Palembang" },
+              { value: "2 Pilihan", label: "Varian Kamar", sub: "Pilihan Kamar Mandi Dalam & Luar" },
+              { value: "< 5 Menit", label: "Ke Kampus UBD & UKB", sub: "Akses jalan kaki sangat dekat" },
+              { value: "Rooftop & Taman", label: "Area Bersama", sub: "Tempat santai & belajar terbuka" },
             ].map((stat) => (
               <div
                 key={stat.label}
@@ -267,9 +310,7 @@ export default function HomePage() {
               </motion.h2>
             </div>
             <motion.p variants={fadeInUp} className="text-slate-500 leading-relaxed text-lg">
-              Setiap kamar di Kost Ginta dirancang untuk memberikan kenyamanan
-              maksimal. Tidak ada biaya tersembunyi — semua fasilitas sudah
-              termasuk dalam harga sewa bulanan.
+              Nikmati fasilitas bersama yang lengkap untuk menunjang aktivitas belajar dan bersosialisasi Anda. Semua fasilitas utama sudah termasuk dalam sewa.
             </motion.p>
           </motion.div>
 
@@ -308,7 +349,7 @@ export default function HomePage() {
             <div>
               <p className="text-white font-semibold text-lg">Siap Pindah?</p>
               <p className="text-slate-400 text-sm mt-1">
-                Tanyakan harga dan ketersediaan kamar langsung ke Leni via WhatsApp.
+                Tanyakan ketersediaan kamar langsung ke Leni via WhatsApp.
               </p>
             </div>
             <a
@@ -319,10 +360,129 @@ export default function HomePage() {
               className="inline-flex items-center gap-2 bg-[#25D366] text-white font-semibold px-6 py-3.5 rounded-xl hover:bg-[#1da855] transition-colors whitespace-nowrap shrink-0"
             >
               <MessageCircle className="w-4 h-4" />
-              Tanya Harga Sekarang
+              Hubungi Kami Sekarang
               <ArrowRight className="w-4 h-4" />
             </a>
           </motion.div>
+        </div>
+      </section>
+
+      {/* ── ROOM VARIANTS SECTION ───────────────────────────────────── */}
+      <section
+        id="harga-kamar"
+        aria-label="Varian Kamar dan Harga Kost Ginta"
+        className="py-24 lg:py-32 bg-white border-b border-slate-200"
+      >
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <p className="text-xs font-semibold tracking-widest uppercase text-emerald-600 mb-3">
+              Pilihan Varian Kamar
+            </p>
+            <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 leading-tight tracking-tight">
+              Sewa Bulanan & Tahunan Yang Ekonomis
+            </h2>
+            <p className="text-slate-500 leading-relaxed text-lg mt-4">
+              Kost Ginta menawarkan pilihan kamar sesuai kebutuhan Anda. Nikmati seluruh fasilitas bersama seperti dapur umum, taman belajar, wifi, dan rooftop.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {/* Card 1: Kamar Mandi Luar */}
+            <div className="bg-slate-50 border border-slate-200 rounded-3xl p-8 flex flex-col justify-between hover:border-slate-300 hover:shadow-lg transition-all duration-300">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase text-slate-600 bg-slate-200/60 px-3 py-1 rounded-full mb-6">
+                  Hemat & Nyaman
+                </span>
+                <h3 className="text-2xl font-bold text-slate-900">Kamar Mandi Luar</h3>
+                <p className="text-slate-500 text-sm mt-2">
+                  Pilihan ekonomis dengan akses penuh ke seluruh fasilitas kost.
+                </p>
+                <div className="my-6 border-y border-slate-200 py-6">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-3xl font-extrabold text-slate-900">Rp 900.000</span>
+                    <span className="text-slate-500 text-sm">/ bulan</span>
+                  </div>
+                  <div className="text-slate-500 text-xs mt-1">
+                    Atau <span className="font-semibold text-slate-700">Rp 9.000.000</span> / tahun (Hemat Rp 1,8 Juta!)
+                  </div>
+                </div>
+                <ul className="space-y-3.5 mb-8">
+                  <li className="flex items-start gap-2.5 text-slate-600 text-sm">
+                    <CheckCircle2 className="w-4.5 h-4.5 text-emerald-500 shrink-0 mt-0.5" />
+                    <span>Kamar mandi luar (bersih & terawat)</span>
+                  </li>
+                  <li className="flex items-start gap-2.5 text-slate-600 text-sm">
+                    <CheckCircle2 className="w-4.5 h-4.5 text-emerald-500 shrink-0 mt-0.5" />
+                    <span>Kipas angin (tanpa AC)</span>
+                  </li>
+                  <li className="flex items-start gap-2.5 text-slate-600 text-sm">
+                    <CheckCircle2 className="w-4.5 h-4.5 text-emerald-500 shrink-0 mt-0.5" />
+                    <span>Sudah termasuk kasur & lemari pakaian</span>
+                  </li>
+                  <li className="flex items-start gap-2.5 text-slate-600 text-sm">
+                    <CheckCircle2 className="w-4.5 h-4.5 text-emerald-500 shrink-0 mt-0.5" />
+                    <span>Free WiFi, Air PAM, & Listrik</span>
+                  </li>
+                </ul>
+              </div>
+              <a
+                href={WA_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full text-center bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3.5 rounded-xl transition-colors text-sm"
+              >
+                Pilih Kamar Ini
+              </a>
+            </div>
+
+            {/* Card 2: Kamar Mandi Dalam */}
+            <div className="bg-emerald-950 border border-emerald-800 text-white rounded-3xl p-8 flex flex-col justify-between shadow-xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl -mr-8 -mt-8" />
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase text-emerald-300 bg-emerald-900/60 px-3 py-1 rounded-full mb-6 border border-emerald-800">
+                  Lebih Privasi
+                </span>
+                <h3 className="text-2xl font-bold">Kamar Mandi Dalam</h3>
+                <p className="text-emerald-300/80 text-sm mt-2">
+                  Kamar dengan kenyamanan ekstra dan kamar mandi pribadi.
+                </p>
+                <div className="my-6 border-y border-emerald-800 py-6">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl font-bold">Hubungi Kontak</span>
+                  </div>
+                  <div className="text-emerald-300/60 text-xs mt-1">
+                    Harga sedikit lebih mahal (Hubungi Pemilik)
+                  </div>
+                </div>
+                <ul className="space-y-3.5 mb-8">
+                  <li className="flex items-start gap-2.5 text-emerald-100/90 text-sm">
+                    <CheckCircle2 className="w-4.5 h-4.5 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>Kamar mandi dalam pribadi</span>
+                  </li>
+                  <li className="flex items-start gap-2.5 text-emerald-100/90 text-sm">
+                    <CheckCircle2 className="w-4.5 h-4.5 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>Kipas angin (tanpa AC)</span>
+                  </li>
+                  <li className="flex items-start gap-2.5 text-emerald-100/90 text-sm">
+                    <CheckCircle2 className="w-4.5 h-4.5 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>Sudah termasuk kasur & lemari pakaian</span>
+                  </li>
+                  <li className="flex items-start gap-2.5 text-emerald-100/90 text-sm">
+                    <CheckCircle2 className="w-4.5 h-4.5 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>Free WiFi, Air PAM, & Listrik</span>
+                  </li>
+                </ul>
+              </div>
+              <a
+                href={WA_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold py-3.5 rounded-xl transition-colors text-sm shadow-md"
+              >
+                Hubungi via WhatsApp
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -424,24 +584,49 @@ export default function HomePage() {
                 </motion.p>
 
                 <div className="space-y-2 pt-2">
-                  {landmarks.map(({ place, distance, category }, i) => (
-                    <motion.div
-                      key={place}
-                      variants={fadeInUp}
-                      custom={i}
-                      className="flex items-center justify-between py-4 border-b border-slate-100 last:border-0 group"
-                    >
-                      <div>
-                        <p className="text-sm font-medium text-slate-900 group-hover:text-emerald-700 transition-colors">
-                          {place}
-                        </p>
-                        <p className="text-xs text-slate-400 mt-0.5">{category}</p>
+                  {landmarks.map(({ place, distance, category, link }, i) => {
+                    const Content = (
+                      <div className="flex items-center justify-between w-full py-3">
+                        <div>
+                          <p className="text-sm font-medium text-slate-900 group-hover:text-emerald-700 transition-colors flex items-center gap-1.5">
+                            {place}
+                            {link && <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600 transition-colors" />}
+                          </p>
+                          <p className="text-xs text-slate-400 mt-0.5">{category}</p>
+                        </div>
+                        <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 border border-emerald-100 px-3 py-1 rounded-full shrink-0 ml-4">
+                          {distance}
+                        </span>
                       </div>
-                      <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 border border-emerald-100 px-3 py-1 rounded-full shrink-0 ml-4">
-                        {distance}
-                      </span>
-                    </motion.div>
-                  ))}
+                    );
+
+                    if (link) {
+                      return (
+                        <motion.a
+                          key={place}
+                          href={link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          variants={fadeInUp}
+                          custom={i}
+                          className="flex items-center border-b border-slate-100 last:border-0 group hover:bg-slate-50 px-3 rounded-xl transition-all duration-200 -mx-3"
+                        >
+                          {Content}
+                        </motion.a>
+                      );
+                    }
+
+                    return (
+                      <motion.div
+                        key={place}
+                        variants={fadeInUp}
+                        custom={i}
+                        className="flex items-center border-b border-slate-100 last:border-0 group px-3 -mx-3"
+                      >
+                        {Content}
+                      </motion.div>
+                    );
+                  })}
                 </div>
               </motion.div>
 
@@ -516,7 +701,18 @@ export default function HomePage() {
       {/* ── FOOTER ───────────────────────────────────────────────────── */}
       <footer className="border-t border-slate-200 py-8 bg-white">
         <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
-          <p>© {new Date().getFullYear()} Kost Ginta. All rights reserved.</p>
+          <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+            <p>© {new Date().getFullYear()} Kost Ginta. All rights reserved.</p>
+            <a
+              href={IG_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-slate-500 hover:text-pink-600 transition-colors duration-200 font-medium"
+            >
+              <Instagram className="w-4 h-4" />
+              @kost.ginta
+            </a>
+          </div>
           <div className="flex items-center gap-1">
             <MapPin className="w-3.5 h-3.5" />
             <span>Seberang Ulu I, Palembang, Sumatera Selatan 30252</span>
